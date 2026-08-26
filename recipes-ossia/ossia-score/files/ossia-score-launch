@@ -21,6 +21,27 @@ if [ "$#" -gt 0 ]; then
 fi
 
 if [ "$MODE" = auto ]; then
+    # A service manager hands over none of a session's variables, so under
+    # systemd both of these are unset even with a display server running, and
+    # auto would drop to eglfs while X holds the GPU. The sockets are what
+    # actually says whether one is up.
+    if [ -z "${WAYLAND_DISPLAY:-}" ]; then
+        for _sock in "${XDG_RUNTIME_DIR:-/run/user/0}"/wayland-*; do
+            [ -S "$_sock" ] || continue
+            WAYLAND_DISPLAY="${_sock##*/}"
+            export WAYLAND_DISPLAY
+            break
+        done
+    fi
+    if [ -z "${DISPLAY:-}" ]; then
+        for _sock in /tmp/.X11-unix/X*; do
+            [ -S "$_sock" ] || continue
+            DISPLAY=":${_sock##*/X}"
+            export DISPLAY
+            break
+        done
+    fi
+
     if [ -n "${WAYLAND_DISPLAY:-}" ]; then
         MODE=wayland
     elif [ -n "${DISPLAY:-}" ]; then
