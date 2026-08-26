@@ -1,14 +1,22 @@
 SUMMARY = "Tegra runtime environment for ossia score"
 DESCRIPTION = "\
-Three settings score needs on Tegra and nowhere else. It turns on NVIDIA DRM \
-modesetting, without which DRM exposes no connectors at all and eglfs cannot \
-find a display. It pins the eglfs backend \
-to eglfs_kms, where Qt otherwise selects eglfs_kms_egldevice, lands on the \
-host1x node that has no KMS, and score dies with zero screens; and it preloads \
-the stock libjpeg so that libnvjpeg, which Argus pulls in and which exports the \
-libjpeg API unversioned over a Tegra-extended struct, cannot interpose on Qt \
-and GStreamer. Each ships as a systemd drop-in for ossia-score.service and a \
-profile.d snippet, so the systemd path and the appliance path agree -- \
+Three things score needs on Tegra and nowhere else. \
+\
+It turns NVIDIA DRM modesetting on: with nvidia_drm.modeset=0, DRM registers no \
+KMS objects at all, /sys/class/drm holds only the tegra234-host1x node and no \
+connector, and eglfs fails to find a display under every integration. \
+\
+It pins the eglfs backend to eglfs_kms. Both eglfs_kms and eglfs_kms_egldevice \
+work once modesetting is on; eglfs_kms is simply the one this image is tested \
+against. \
+\
+And it preloads the stock libjpeg so that libnvjpeg -- which Argus pulls in, and \
+which exports the libjpeg API unversioned over a Tegra-extended struct -- cannot \
+interpose on Qt and GStreamer. \
+\
+The modeset option is a modprobe.d file, read before nvidia_drm loads from the \
+rootfs. The other two ship twice, as a systemd drop-in for ossia-score.service \
+and as a profile.d snippet, so the systemd path and the appliance path agree -- \
 ossia-score-init sources /etc/profile.d/*.sh before starting score."
 
 LICENSE = "MIT"
