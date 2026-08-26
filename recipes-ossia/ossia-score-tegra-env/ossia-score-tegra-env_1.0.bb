@@ -1,6 +1,8 @@
 SUMMARY = "Tegra runtime environment for ossia score"
 DESCRIPTION = "\
-Two settings score needs on Tegra and nowhere else. It pins the eglfs backend \
+Three settings score needs on Tegra and nowhere else. It turns on NVIDIA DRM \
+modesetting, without which DRM exposes no connectors at all and eglfs cannot \
+find a display. It pins the eglfs backend \
 to eglfs_kms, where Qt otherwise selects eglfs_kms_egldevice, lands on the \
 host1x node that has no KMS, and score dies with zero screens; and it preloads \
 the stock libjpeg so that libnvjpeg, which Argus pulls in and which exports the \
@@ -17,6 +19,7 @@ SRC_URI = " \
     file://ossia-score-tegra-eglfs.sh \
     file://20-tegra-libjpeg.conf \
     file://ossia-score-tegra-libjpeg.sh \
+    file://nvidia-drm-modeset.conf \
 "
 
 # Config files only. QT_QPA_EGLFS_INTEGRATION is read by the eglfs plugin alone
@@ -42,6 +45,10 @@ do_install() {
     install -m 0644 ${UNPACKDIR}/ossia-score-tegra-libjpeg.sh \
         ${D}${sysconfdir}/profile.d/ossia-score-tegra-libjpeg.sh
 
+    install -d ${D}${sysconfdir}/modprobe.d
+    install -m 0644 ${UNPACKDIR}/nvidia-drm-modeset.conf \
+        ${D}${sysconfdir}/modprobe.d/nvidia-drm-modeset.conf
+
     sed -i -e "s|@LIBDIR@|${libdir}|g" \
         ${D}${systemd_system_unitdir}/ossia-score.service.d/20-tegra-libjpeg.conf \
         ${D}${sysconfdir}/profile.d/ossia-score-tegra-libjpeg.sh
@@ -50,6 +57,7 @@ do_install() {
 FILES:${PN} = " \
     ${systemd_system_unitdir} \
     ${sysconfdir}/profile.d \
+    ${sysconfdir}/modprobe.d \
 "
 
 RDEPENDS:${PN} = "ossia-score"
