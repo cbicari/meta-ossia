@@ -57,21 +57,30 @@ case "$MODE" in
     vulkan)
         export QT_QPA_PLATFORM=vkkhrdisplay
         export QSG_RHI_BACKEND=vulkan
+        export XDG_SESSION_TYPE=tty
         set -- --no-opengl "$@"
         ;;
     eglfs)
         export QT_QPA_PLATFORM=eglfs
         export QSG_RHI_BACKEND=opengl
+        export XDG_SESSION_TYPE=tty
         set -- --no-opengl "$@"
         ;;
     wayland)
         export QT_QPA_PLATFORM=wayland
+        export XDG_SESSION_TYPE=wayland
+        export GDK_BACKEND=wayland
+        export SDL_VIDEODRIVER=wayland
         ;;
     x11)
         export QT_QPA_PLATFORM=xcb
+        export XDG_SESSION_TYPE=x11
+        export GDK_BACKEND=x11
+        export SDL_VIDEODRIVER=x11
         ;;
     cli)
         export QT_QPA_PLATFORM=minimal
+        export XDG_SESSION_TYPE=tty
         set -- --no-opengl --no-gui --no-restore "$@"
         ;;
     *)
