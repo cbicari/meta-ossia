@@ -409,6 +409,28 @@ to change score's task hash and buy a full rebuild. Setting `SOURCE_DATE_EPOCH`
 does not help, because the stamp is written by the function rather than read
 from the variable; the recipe replaces the function instead.
 
+## Debugging score on a target
+
+`./debug.sh` cross-debugs the score running on a board, with the symbols kept on
+the build host. score links every plug-in into one static binary, so its split
+DWARF runs well over a gigabyte -- more than the free space on a typical
+appliance rootfs, and the reason the `-dbg` package is not the answer.
+
+    ./debug.sh fetch <build-dir> --sysroot-from root@10.0.0.2
+    ./debug.sh attach root@10.0.0.2
+
+`fetch` pulls the stripped binary, the debug info and the debug sources out of
+the bitbake work directory, lays the debug file out under `.build-id/` where gdb
+finds it, and optionally copies the target's `/usr/lib` as a sysroot so gdb does
+not fetch every library over the gdbserver connection. It works only because
+`ossia-score.inc` sets `RM_WORK_EXCLUDE += "ossia-score"`; without that
+`do_rm_work` deletes all three.
+
+`attach` refuses to start when the build IDs differ, rather than handing back a
+plausible backtrace built from the wrong symbols. It uses `gdbserver --multi`
+and `target extended-remote`, so `run` and `kill` work -- plain `target remote`
+answers `run` with *"The 'remote' target does not support 'run'"*.
+
 ## Extending it
 
 `docs/extending.md` covers adding a board, an application or a library,
