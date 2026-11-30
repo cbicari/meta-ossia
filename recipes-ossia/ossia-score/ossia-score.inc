@@ -81,6 +81,14 @@ PACKAGECONFIG[x11]        = ",,libx11 libxext libxcomposite libxrandr"
 # The QPA plugin is dlopen'ed, hence the runtime dependency.
 PACKAGECONFIG[wayland]    = ",,qtwayland wayland,qtwayland-plugins"
 
+# Jetson camera capture through Argus (libargus + NvBufSurface). The headers
+# come from the tegra-mmapi sysroot component, which nothing else pulls in:
+# without it the Argus backend is compiled out silently, and score finds no
+# CSI/GMSL camera at runtime with no error to explain why. On by default on
+# Tegra machines; remove it with PACKAGECONFIG:remove:pn-ossia-score = "argus".
+PACKAGECONFIG[argus]      = ",,tegra-mmapi"
+PACKAGECONFIG:append:tegra = " argus"
+
 # Without an explicit LLVM_DIR, find_package(LLVM) resolves the native LLVM and
 # the target link fails on -lclang. The JIT compiles at runtime, so it also
 # needs clang's resource headers and a C++ header set.
