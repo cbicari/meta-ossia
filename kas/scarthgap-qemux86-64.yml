@@ -5,39 +5,42 @@ distro: ossia
 machine: qemux86-64
 target: ossia-score-image
 
-# Yocto 5.3 (whinlatter). Note there is no poky/whinlatter branch -- poky stops
-# at walnascar -- so the stack is openembedded-core plus bitbake directly.
+# Yocto 5.0 (scarthgap, LTS), for the BSPs that stop there; master has the
+# whinlatter stack. Pinned to what the Jetson Xavier NX build was tested with.
+# clang is not in oe-core 5.0: meta-clang provides it (clang 18).
 repos:
   meta-ossia:
     layers:
       .:
 
-  openembedded-core:
-    url: https://git.openembedded.org/openembedded-core
-    refspec: yocto-5.3.4
+  poky:
+    url: https://git.yoctoproject.org/poky
+    branch: scarthgap
+    commit: 1397cd85032d1582fa4f2512a3f378d71ca39291
+    # The ossia distro is in this layer: only oe-core from poky, not meta-poky.
     layers:
       meta:
 
-  bitbake:
-    url: https://git.openembedded.org/bitbake
-    refspec: yocto-5.3.4
-    # bitbake is not a layer; it is only checked out so that oe-init-build-env
-    # finds it. Without this kas adds every repo root to BBLAYERS.
-    layers:
-      .: excluded
-
   meta-openembedded:
     url: https://git.openembedded.org/meta-openembedded
-    refspec: whinlatter
+    branch: scarthgap
+    commit: 96c2c78e13ff1b954715ff3c6d26bddd50a02509
     layers:
       meta-oe:
       meta-multimedia:
       meta-networking:
       meta-python:
 
+  # 6.12 still declares scarthgap.
   meta-qt6:
     url: https://code.qt.io/yocto/meta-qt6.git
-    refspec: "6.12"
+    branch: "6.12"
+    commit: f14c2bf9edaee9e9d59ba1ac69b3e3cbc82a5bd1
+
+  meta-clang:
+    url: https://github.com/kraj/meta-clang.git
+    branch: scarthgap
+    commit: cc29beb210ab94eacc53bbd67e287e4e33ede342
 
 bblayers_conf_header:
   standard: |

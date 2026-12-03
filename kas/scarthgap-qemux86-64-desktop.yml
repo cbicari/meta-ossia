@@ -1,7 +1,7 @@
 header:
   version: 14
   includes:
-    - whinlatter-qemux86-64.yml
+    - kas/scarthgap-qemux86-64.yml
 
 # The development image: same score build, plus an XFCE session.
 #
@@ -28,6 +28,6 @@ local_conf_header:
 
     # Root logs in without a password on the console and over ssh. Development
     # image only -- ossia-score-image and -appliance keep the stock behaviour.
-    # Spelled out rather than via debug-tweaks, which is not an image feature in
-    # Yocto 5.3; asking for it makes the image skip itself rather than fail.
+    # Spelled out rather than via debug-tweaks, which is gone from Yocto 5.3;
+    # the same names work on 5.0.
     EXTRA_IMAGE_FEATURES:append = " allow-empty-password empty-root-password allow-root-login serial-autologin-root"

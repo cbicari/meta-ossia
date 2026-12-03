@@ -1,9 +1,9 @@
 #!/bin/bash -e
 # Build an ossia score Yocto image locally.
 #
-#   ./build.sh                              # qemux86-64, ossia-score-image
-#   ./build.sh whinlatter-raspberrypi4-64   # a different kas config
-#   ./build.sh whinlatter-qemux86-64 shell  # drop into a bitbake shell
+#   ./build.sh                             # qemux86-64, ossia-score-image
+#   ./build.sh scarthgap-jetson-xavier-nx  # a different kas config
+#   ./build.sh scarthgap-qemux86-64 shell  # drop into a bitbake shell
 #
 # Requires kas (pip install kas) and the host packages listed at
 # https://docs.yoctoproject.org/ref-manual/system-requirements.html
@@ -14,7 +14,7 @@
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-CONFIG="${1:-whinlatter-qemux86-64}"
+CONFIG="${1:-scarthgap-qemux86-64}"
 COMMAND="${2:-build}"
 
 KAS_FILE="$SCRIPT_DIR/kas/$CONFIG.yml"

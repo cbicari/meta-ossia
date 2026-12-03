@@ -1,0 +1,22 @@
+header:
+  version: 14
+  includes:
+    - kas/scarthgap-qemux86-64.yml
+
+# NVIDIA Jetson Xavier NX (tegra194). Xavier never got JetPack 6: its last
+# release is L4T R35.6 / JetPack 5.1.4, which meta-tegra carries on its
+# scarthgap-l4t-r35.x branch only. That is why this branch of meta-ossia
+# exists.
+#
+# The module with 16 GB eMMC (p3668-0001 8 GB RAM, p3668-0003 16 GB RAM). For
+# the devkit module with a microSD slot (p3668-0000) use
+# machine: jetson-xavier-nx-devkit. The build writes a tegraflash archive;
+# flash it with the board in recovery mode (doflash.sh, or initrd-flash for a
+# root filesystem on NVMe).
+machine: jetson-xavier-nx-devkit-emmc
+
+repos:
+  meta-tegra:
+    url: https://github.com/OE4T/meta-tegra.git
+    branch: scarthgap-l4t-r35.x
+    commit: 226d6d8dc8c581e7df04a2338bbc4946dc01922b

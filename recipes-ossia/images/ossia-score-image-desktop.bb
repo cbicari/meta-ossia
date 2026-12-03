@@ -14,7 +14,7 @@ require recipes-ossia/images/ossia-score-image.bb
 # DISTRO_FEATURES -- the ossia distro leaves it out, since nothing else here
 # needs it. Add it in the build configuration rather than trying to set it per
 # image: it changes how score itself is configured, so the two cannot share a
-# build directory. kas/whinlatter-qemux86-64-desktop.yml does this.
+# build directory. kas/scarthgap-qemux86-64-desktop.yml does this.
 IMAGE_FEATURES += "x11-base tools-debug"
 
 OSSIA_DESKTOP = " \

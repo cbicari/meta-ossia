@@ -1,0 +1,12 @@
+header:
+  version: 14
+  includes:
+    - kas/scarthgap-jetson-xavier-nx.yml
+    - kas/scarthgap-qemux86-64-desktop.yml
+
+# The Xavier NX development image: the machine and BSP from
+# scarthgap-jetson-xavier-nx.yml, the XFCE session from
+# scarthgap-qemux86-64-desktop.yml (machine-independent beyond its base
+# include). Restated so this file wins over whichever include kas merges last.
+machine: jetson-xavier-nx-devkit-emmc
+target: ossia-score-image-desktop

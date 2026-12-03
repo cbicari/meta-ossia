@@ -13,7 +13,7 @@
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-CONFIG="${1:-whinlatter-qemux86-64}"
+CONFIG="${1:-scarthgap-qemux86-64}"
 KAS_FILE="$SCRIPT_DIR/kas/$CONFIG.yml"
 if [[ ! -f "$KAS_FILE" ]]; then
   echo "No such kas config: $KAS_FILE" >&2
