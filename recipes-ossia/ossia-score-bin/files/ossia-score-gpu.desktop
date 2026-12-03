@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ossia score (GPU)
+Comment=ossia score with ONNX inference on the Jetson GPU (ONNX Runtime 1.16.3, TensorRT)
+Exec=ossia-score-gpu %f
+Icon=/opt/ossia-score/ossia-score.png
+Terminal=false
+Categories=AudioVideo;Audio;Video;
+MimeType=application/x-ossia-score;

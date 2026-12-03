@@ -1,0 +1,21 @@
+#!/bin/bash
+# Run ossia score (official ARM64 AppImage, unpacked) on a Jetson Xavier
+# desktop image, with ONNX inference on the GPU through ONNX Runtime 1.16.3
+# and ort-shim. Installed as /usr/bin/ossia-score-gpu by ossia-score-bin.
+#
+#   ossia-score-gpu [score options] [file.score]
+#
+# The recipe does the setup: AppImage unpacked in /opt/ossia-score (no FUSE
+# needed), its own ONNX Runtime 1.27.1 (CPU only) replaced by a link to
+# ort-shim, the X11 libraries Qt's xcb plugin needs, Avahi, PipeWire.
+# Tested on a Xavier NX 16 GB, 2026-12-02 (score 3.9.0, face demo from the
+# score docs).
+set -eu
+APPDIR="${APPDIR:-/opt/ossia-score}"
+export APPDIR
+export DISPLAY="${DISPLAY:-:0}"
+# score's startup check wants JACK or PipeWire running; inference does not.
+export SCORE_SKIP_LINUXCHECK=1
+# TensorRT, not CUDA or CPU; ort-shim adds FP16 and ~/.cache/onnxruntime-trt.
+export SCORE_ONNX_FORCE_PROVIDER="${SCORE_ONNX_FORCE_PROVIDER:-tensorrt}"
+exec "$APPDIR/AppRun" "$@"
