@@ -11,6 +11,11 @@ PV = "3.8.2+git"
 # Set in local.conf to point at a score checkout:
 #   SCORE_SRC_ROOT = "/path/to/score"
 SCORE_SRC_ROOT ?= ""
+#
+# On scarthgap (Boost 1.84) the checkout must also hold
+# 3rdparty/libossia/3rdparty/boost_1_90_0 (for 3.8.2), the Boost libossia downloads
+# when the system's is too old: any configure of that checkout outside
+# BitBake leaves it there. ossia-score_3.8.2.bb fetches it itself.
 
 python () {
     if not d.getVar("SCORE_SRC_ROOT"):

@@ -11,3 +11,11 @@ SRC_URI += "https://github.com/ossia/score/releases/download/v${PV}/ossia.score-
 SRC_URI[sha256sum] = "f12c85ec96689b73e92b954589c39187a5ae9cfdf95db08d88c0e5f4dd862259"
 
 S = "${UNPACKDIR}/ossia-score-${PV}"
+
+# libossia takes Boost 1.87 to 1.90 from the system. scarthgap has 1.84, so
+# libossia would download ossia's own Boost 1.90 headers during configure,
+# which do_configure cannot do (3rdparty/libossia/cmake/deps/boost.cmake).
+# The same archive, fetched here and unpacked where libossia looks before
+# downloading. Header-only: it ends up inside score's binary (BSL-1.0).
+SRC_URI += "https://github.com/ossia/sdk/releases/download/sdk31/boost_1_90_0.tar.gz;name=boost;subdir=ossia-score-${PV}/3rdparty/libossia/3rdparty"
+SRC_URI[boost.sha256sum] = "3cf300cbe2dd1b6a536b733f62c1058e9fe91b1300692e89fdb017f505901c2c"
