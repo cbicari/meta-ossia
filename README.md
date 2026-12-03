@@ -38,6 +38,10 @@ What differs from master:
   in oe-core before 5.3). `UNPACKDIR` is defined as `WORKDIR` in `layer.conf`,
   so the recipes read as on master; the git recipes set `S = "${WORKDIR}/git"`.
   Fixes from master should cherry-pick as they are.
+- **One LLVM**: the ossia distro makes meta-clang's `clang` the provider of
+  `llvm` (meta-clang's README, "Providing LLVM"); with oe-core's `llvm` built
+  too, the two collide. With another distro, copy those lines from
+  `conf/distro/ossia.conf`.
 - **Boost**: libossia accepts 1.87 to 1.90 and otherwise downloads Boost during
   configure. `ossia-score_3.8.2.bb` fetches that archive (ossia/sdk `sdk31`)
   itself.
