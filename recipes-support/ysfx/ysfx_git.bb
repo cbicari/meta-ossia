@@ -13,6 +13,10 @@ SRC_URI = "gitsm://github.com/jcelerier/ysfx;protocol=https;branch=ossia/2026-01
 SRCREV = "b7565b20b48600f1f79093ee706662d13c533883"
 PV = "0.0+git"
 
+# Yocto 5.0's git fetcher unpacks to ${WORKDIR}/git; from 5.3 S defaults to
+# where it unpacks.
+S = "${WORKDIR}/git"
+
 DEPENDS = "libsndfile1"
 
 inherit cmake pkgconfig

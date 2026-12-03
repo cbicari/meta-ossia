@@ -16,8 +16,9 @@ SRC_URI = " \
 SRCREV = "3c44e5cb64be06f8ac7c025f1633178276f35d8a"
 
 # CMakeLists.txt is in build/, but S stays at the root: LIC_FILES_CHKSUM,
-# patchdir and -ffile-prefix-map are all relative to it.
-S = "${UNPACKDIR}/${BP}"
+# patchdir and -ffile-prefix-map are all relative to it. Yocto 5.0's git
+# fetcher unpacks to ${WORKDIR}/git.
+S = "${WORKDIR}/git"
 OECMAKE_SOURCEPATH = "${S}/build"
 
 DEPENDS = "clang llvm zlib"

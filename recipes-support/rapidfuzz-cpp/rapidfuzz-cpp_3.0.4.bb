@@ -14,6 +14,10 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=377d4340f3278257d178cafe2c22cfc8"
 SRC_URI = "git://github.com/rapidfuzz/rapidfuzz-cpp;protocol=https;branch=main"
 SRCREV = "10426d24cd7479df0fe8c78b17877e756e1c3cd5"
 
+# Yocto 5.0's git fetcher unpacks to ${WORKDIR}/git; from 5.3 S defaults to
+# where it unpacks.
+S = "${WORKDIR}/git"
+
 inherit cmake
 
 EXTRA_OECMAKE = "-DRAPIDFUZZ_BUILD_TESTING=OFF -DRAPIDFUZZ_ENABLE_LINTERS=OFF"

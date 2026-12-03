@@ -17,6 +17,10 @@ SRC_URI = "git://github.com/grame-cncm/faustlibraries;protocol=https;branch=mast
 SRCREV = "730eff6dc336973553829235e0b31b24c47a2f69"
 PV = "0.0+git"
 
+# Yocto 5.0's git fetcher unpacks to ${WORKDIR}/git; from 5.3 S defaults to
+# where it unpacks.
+S = "${WORKDIR}/git"
+
 inherit allarch
 
 do_install() {

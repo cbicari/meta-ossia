@@ -18,6 +18,10 @@ SRC_URI = "gitsm://github.com/lv2/lv2kit;protocol=https;branch=main"
 SRCREV = "a99b4f4a4177e04b13bd384fbdcce59a721d6370"
 PV = "1.18.10+git"
 
+# Yocto 5.0's git fetcher unpacks to ${WORKDIR}/git; from 5.3 S defaults to
+# where it unpacks.
+S = "${WORKDIR}/git"
+
 inherit meson pkgconfig
 
 # forcefallback, as ossia/sdk does: no OE recipes exist for serd/sord/sratom/zix.
