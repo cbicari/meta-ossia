@@ -4,6 +4,60 @@
 init, audio and GPU stacks, and score. No desktop environment. The goal is the
 full score feature set on an appliance, not a small image.
 
+## This branch: scarthgap
+
+`scarthgap` is meta-ossia on Yocto 5.0 (LTS), for boards whose BSP stops
+there. Today that is NVIDIA **Jetson Xavier**: Xavier never got JetPack 6,
+and its last release, L4T R35.6 / JetPack 5.1.4, is only on meta-tegra's
+`scarthgap-l4t-r35.x` branch. master carries whinlatter and the other boards;
+the rest of this README describes master, so its `whinlatter-*` examples
+read as `scarthgap-*` here.
+
+```bash
+./build.sh scarthgap-jetson-xavier-nx           # ossia-score-image, tegraflash archive
+./build.sh scarthgap-jetson-xavier-nx-desktop   # the XFCE image
+```
+
+Flash the tegraflash archive with the board in recovery mode (`doflash.sh`
+inside it, or initrd-flash for a root filesystem on NVMe).
+
+| | |
+|---|---|
+| poky (oe-core only) | `scarthgap` at `1397cd85` (5.0.21 and later fixes) |
+| meta-openembedded | `scarthgap` |
+| meta-qt6 | `6.12`, which still declares scarthgap → Qt **6.12** |
+| meta-clang | `scarthgap` → clang **18** |
+| meta-tegra | `scarthgap-l4t-r35.x` → L4T R35.6, CUDA 11.4, TensorRT 8.5 |
+| Boost | 1.84 in the sysroot; score builds with ossia's Boost 1.90 headers |
+| GCC | 13 |
+| CMake | 3.28 |
+
+What differs from master:
+
+- **Layer**: `LAYERSERIES_COMPAT` scarthgap, meta-clang required (clang is not
+  in oe-core before 5.3). `UNPACKDIR` is defined as `WORKDIR` in `layer.conf`,
+  so the recipes read as on master; the git recipes set `S = "${WORKDIR}/git"`.
+  Fixes from master should cherry-pick as they are.
+- **Boost**: libossia accepts 1.87 to 1.90 and otherwise downloads Boost during
+  configure. `ossia-score_3.8.2.bb` fetches that archive (ossia/sdk `sdk31`)
+  itself.
+- **ONNX on the Jetson GPU**, for JetPack 5 only:
+  - `onnxruntime` 1.16.3 with the CUDA and TensorRT providers, the newest that
+    builds for L4T R35. Its CMake fetches the third-party sources pinned in
+    `cmake/deps.txt` during `do_configure`, which has network.
+  - `ort-shim`, which serves 1.16.3 to programs built for a newer ONNX Runtime
+    C API (score 3.9 asks for API 27), with TensorRT FP16 and a persistent
+    engine cache.
+  - `ossia-score-bin` 3.9.0: score's release AppImage, unpacked, its ONNX
+    Runtime replaced by ort-shim. An X11 desktop package, beside the source
+    build, until `score-addon-onnx` builds here.
+- **Not adapted yet**: `ossia-score-tegra-env` was written for L4T R36. On
+  R35 there is no `nvidia_drm` module (the display is `tegra_udrm`), and the
+  image's libjpeg is `libjpeg.so.62` where the preload names `libjpeg.so.8`,
+  so neither its modeset option nor its preload applies as it is. The eglfs
+  image (`ossia-score-image`) is not tested on Xavier yet; `ossia-score-bin`
+  has been, on an X11 desktop.
+
 ## Which image do I want?
 
 Three, differing in what starts at boot and what else is installed. All carry
