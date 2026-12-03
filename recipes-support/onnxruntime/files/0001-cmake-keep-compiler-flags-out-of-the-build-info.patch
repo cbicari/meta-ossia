@@ -1,0 +1,20 @@
+Subject: [PATCH] cmake: keep the compiler flags out of the build info string
+
+ORT_BUILD_INFO (returned by GetBuildInfoString and compiled into
+libonnxruntime.so) includes CMAKE_CXX_FLAGS, which in a Yocto build hold
+absolute paths of the build directory (--sysroot, -ffile-prefix-map).
+That makes the library differ between build machines and trips the
+buildpaths QA check.
+
+Upstream-Status: Inappropriate [Yocto-specific]
+---
+--- a/cmake/CMakeLists.txt
++++ b/cmake/CMakeLists.txt
+@@ -1344,7 +1344,6 @@
+   string(APPEND ORT_BUILD_INFO "git-branch=${ORT_GIT_BRANCH}, git-commit-id=${ORT_GIT_COMMIT}, ")
+ endif()
+ string(APPEND ORT_BUILD_INFO "build type=${CMAKE_BUILD_TYPE}")
+-string(APPEND ORT_BUILD_INFO ", cmake cxx flags: ${CMAKE_CXX_FLAGS}")
+ configure_file(onnxruntime_config.h.in ${CMAKE_CURRENT_BINARY_DIR}/onnxruntime_config.h)
+ get_property(onnxruntime_GENERATOR_IS_MULTI_CONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+ if (onnxruntime_GENERATOR_IS_MULTI_CONFIG)
