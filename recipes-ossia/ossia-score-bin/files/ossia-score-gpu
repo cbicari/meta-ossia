@@ -18,4 +18,19 @@ export DISPLAY="${DISPLAY:-:0}"
 export SCORE_SKIP_LINUXCHECK=1
 # TensorRT, not CUDA or CPU; ort-shim adds FP16 and ~/.cache/onnxruntime-trt.
 export SCORE_ONNX_FORCE_PROVIDER="${SCORE_ONNX_FORCE_PROVIDER:-tensorrt}"
-exec "$APPDIR/AppRun" "$@"
+# score opens ONNX Runtime as "../lib/libonnxruntime.so.1", relative to the
+# current directory, not to its own: started from / or ~ that is
+# /usr/lib/libonnxruntime.so.1, ONNX Runtime 1.16.3 without ort-shim, which
+# refuses score's API 27 and leaves every ONNX node without output. Start it
+# from its bin directory, where ../lib is the AppImage's lib (ort-shim), after
+# making relative file arguments absolute.
+args=()
+for a in "$@"; do
+    case "$a" in
+        /* | -*) ;;
+        *) [ -e "$a" ] && a="$PWD/$a" ;;
+    esac
+    args+=("$a")
+done
+cd "$APPDIR/usr/bin"
+exec "$APPDIR/AppRun" ${args[@]+"${args[@]}"}
