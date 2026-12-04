@@ -61,7 +61,11 @@ DEPENDS = " \
     udev \
 "
 
-PACKAGECONFIG ??= "jack bluez websockets serialport quick3d gpsd hdf5 sdl coap \
+# No gpsd by default on scarthgap: its gpsd 3.24 (API 14) does not declare
+# gps_hexdump/gps_hexpack, which score's GPS protocol loads from libgps (gpsd
+# 3.26 on master does). Without gpsd in the sysroot, score's CMake leaves the
+# GPS protocol out. Add "gpsd" back with a newer gpsd.
+PACKAGECONFIG ??= "jack bluez websockets serialport quick3d hdf5 sdl coap \
                    lv2 faust ysfx \
                    ${@bb.utils.contains_any('TARGET_ARCH', 'aarch64 x86_64', 'jit', '', d)} \
                    ${@bb.utils.filter('DISTRO_FEATURES', 'wayland x11', d)}"

@@ -42,6 +42,9 @@ What differs from master:
   `llvm` (meta-clang's README, "Providing LLVM"); with oe-core's `llvm` built
   too, the two collide. With another distro, copy those lines from
   `conf/distro/ossia.conf`.
+- **No GPS protocol by default**: scarthgap's gpsd 3.24 lacks two functions
+  score's GPS protocol needs, so `gpsd` is out of `ossia-score`'s default
+  `PACKAGECONFIG`.
 - **Boost**: libossia accepts 1.87 to 1.90 and otherwise downloads Boost during
   configure. `ossia-score_3.8.2.bb` fetches that archive (ossia/sdk `sdk31`)
   itself.
