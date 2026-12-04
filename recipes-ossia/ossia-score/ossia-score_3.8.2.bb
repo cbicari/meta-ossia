@@ -7,7 +7,9 @@ require ossia-score.inc
 # directories stripped, and is published (and GPG-signed) on every release.
 # The support files (launcher, unit, limits) come from ossia-score.inc.
 SRC_URI += "https://github.com/ossia/score/releases/download/v${PV}/ossia.score-${PV}-src.tar.xz \
-            file://0001-linuxcheck-skip-without-X11.patch"
+            file://0001-linuxcheck-skip-without-X11.patch \
+            file://0002-gfx-shared-Vulkan-decode-context-only-with-FFmpeg-7.1.patch \
+            file://0003-gfx-capture-the-blend-side-by-copy.patch"
 SRC_URI[sha256sum] = "f12c85ec96689b73e92b954589c39187a5ae9cfdf95db08d88c0e5f4dd862259"
 
 S = "${UNPACKDIR}/ossia-score-${PV}"

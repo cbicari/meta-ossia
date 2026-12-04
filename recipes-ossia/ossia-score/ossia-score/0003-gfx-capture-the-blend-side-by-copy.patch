@@ -1,0 +1,29 @@
+Subject: [PATCH] gfx: capture the blend side by copy
+
+clang 18 (Yocto scarthgap) rejects capturing a structured binding in a
+lambda when OpenMP is on (score builds with -fopenmp-simd): "capturing a
+structured binding is not yet supported in OpenMP". An init-capture copies
+the value instead.
+
+Upstream-Status: Pending
+
+--- a/src/plugins/score-plugin-gfx/Gfx/Window/MultiWindowDevice.hpp	2026-12-03 19:33:12.481380573 -0500
++++ b/src/plugins/score-plugin-gfx/Gfx/Window/MultiWindowDevice.hpp	2026-12-03 19:33:12.515380639 -0500
+@@ -382,7 +382,7 @@
+             auto w_param = w_node->create_parameter(ossia::val_type::FLOAT);
+             w_param->set_domain(ossia::make_domain(0.f, 0.5f));
+             w_param->push_value(initW);
+-            w_param->add_callback([this, i, side](const ossia::value& v) {
++            w_param->add_callback([this, i, side = side](const ossia::value& v) {
+               if(auto val = v.target<float>())
+               {
+                 const auto& outputs = m_node->windowOutputs();
+@@ -417,7 +417,7 @@
+             auto g_param = g_node->create_parameter(ossia::val_type::FLOAT);
+             g_param->set_domain(ossia::make_domain(0.1f, 4.f));
+             g_param->push_value(initG);
+-            g_param->add_callback([this, i, side](const ossia::value& v) {
++            g_param->add_callback([this, i, side = side](const ossia::value& v) {
+               if(auto val = v.target<float>())
+               {
+                 const auto& outputs = m_node->windowOutputs();

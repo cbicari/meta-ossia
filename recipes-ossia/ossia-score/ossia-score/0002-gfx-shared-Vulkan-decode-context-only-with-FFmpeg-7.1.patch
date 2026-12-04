@@ -1,0 +1,22 @@
+Subject: [PATCH] gfx: shared Vulkan decode context only with FFmpeg 7.1
+
+AVVulkanDeviceContext gained qf/nb_qf in libavutil 59.34.100 (FFmpeg 7.1).
+With an older FFmpeg (6.1 on Yocto scarthgap), skip the shared Vulkan
+context; decoding takes the other hardware paths.
+
+Upstream-Status: Pending
+
+--- a/src/plugins/score-plugin-gfx/Gfx/Graph/DirectVideoNodeRenderer.cpp	2026-12-03 19:33:12.161379946 -0500
++++ b/src/plugins/score-plugin-gfx/Gfx/Graph/DirectVideoNodeRenderer.cpp	2026-12-03 19:33:12.515380639 -0500
+@@ -210,8 +210,10 @@
+ 
+   // For Vulkan: try to create a shared context using QRhi's device.
+   // This enables zero-copy AVVkFrame wrapping (no DMA-BUF export needed).
++// AVVulkanDeviceContext::qf / nb_qf: libavutil 59.34.100 (FFmpeg 7.1).
+ #if QT_HAS_VULKAN && defined(SCORE_HAS_VULKAN_HWCONTEXT) \
+-    && QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
++    && QT_VERSION >= QT_VERSION_CHECK(6, 6, 0) \
++    && LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(59, 34, 100)
+   if(hwInfo.device == AV_HWDEVICE_TYPE_VULKAN
+      && m_rhi && m_rhi->backend() == QRhi::Vulkan)
+   {
